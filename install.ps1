@@ -27,4 +27,4 @@ if ($userPath -notlike "*$installDir*") {
     [Environment]::SetEnvironmentVariable("Path", $newPath, "User")
 }
 
-Write-Host "Done! Close and reopen PowerShell, then type: Folders" -ForegroundColor Green
+Write-Host "Done!! Close and reopen PowerShell, then type: Folders" -ForegroundColor Green
