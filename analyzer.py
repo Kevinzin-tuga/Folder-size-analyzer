@@ -37,7 +37,7 @@ class FolderSizeApp:
 
         self.path_label = tk.Label(
             header,
-            text=f"Pasta: {initial_path}",
+            text=f"Folder: {initial_path}",
             fg="#ffffff",
             bg="#1e1e1e",
             font=("Segoe UI", 10, "bold"),
@@ -47,7 +47,7 @@ class FolderSizeApp:
 
         choose_btn = tk.Button(
             header,
-            text="Escolher pasta",
+            text="Choose Folder",
             command=self.pick_folder,
             bg="#0078d4",
             fg="#ffffff",
@@ -95,7 +95,7 @@ class FolderSizeApp:
         except PermissionError:
             tk.Label(
                 self.list_frame,
-                text="Sem permissão para ler esta pasta.",
+                text="Without permisson to read this folder.",
                 fg="#ff6b6b",
                 bg="#1e1e1e",
             ).pack(anchor="w", pady=8)
@@ -107,7 +107,7 @@ class FolderSizeApp:
         if not sizes:
             tk.Label(
                 self.list_frame,
-                text="Não existem subpastas aqui.",
+                text="There are no subfolders here.",
                 fg="#cccccc",
                 bg="#1e1e1e",
             ).pack(anchor="w", pady=8)
