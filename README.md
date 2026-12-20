@@ -17,19 +17,19 @@ Run the same command again anytime to pull the latest update from GitHub.
 After installing, **close and reopen PowerShell**, then run:
 
 ```powershell
-pastas
+Folders
 ```
 
-A window will open showing every subfolder with its size, a blue progress bar, and percentage. You can also click **"Escolher pasta"** to pick any folder.
+A window will open showing every subfolder with its size, a blue progress bar, and percentage. You can also click **"Choose Folder"** to pick any folder.
 
 ## Pro-tip (Optional)
 
-Create a text file on your Desktop, name it **pastas.txt**, open it and paste this:
+Create a text file on your Desktop, name it **Folder-size-analyzer.txt**, open it and paste this:
 
 ```bat
 @echo off
 python "%LOCALAPPDATA%\FolderSizeAnalyzer\analyzer.py" %*
 ```
 
-Then rename the file to **pastas.bat** *(make sure file extensions are visible in Windows so it doesn't stay as `.bat.txt`)* — now you have a quick shortcut to open the Folder Size Analyzer, and you can even drag and drop any folder onto it! ;)
+Then rename the file to **Folder-size-analyzer.bat** *(make sure file extensions are visible in Windows so it doesn't stay as `.bat.txt`)* — now you have a quick shortcut to open the Folder Size Analyzer, and you can even drag and drop any folder onto it! ;)
 ###### The tool may take some time to display the results, or it might even appear to crash; please wait a moment—it will be ready after a few minutes. This is because the tool analyzes all the files within the selected folder. Naturally, the larger the folder, the longer the process may take.
