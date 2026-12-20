@@ -74,8 +74,13 @@ class FolderSizeApp:
 
         self.canvas.pack(side="left", fill="both", expand=True)
         scrollbar.pack(side="right", fill="y")
+        self.canvas.bind_all("<MouseWheel>", self._on_mousewheel)
 
         self.load_folder(initial_path)
+
+    def _on_mousewheel(self, event):
+        if self.canvas.winfo_exists():
+            self.canvas.yview_scroll(int(-1 * (event.delta / 120)), "units")
 
     def pick_folder(self):
         selected = filedialog.askdirectory()
@@ -83,7 +88,7 @@ class FolderSizeApp:
             self.load_folder(selected)
 
     def load_folder(self, target):
-        self.path_label.config(text=f"Pasta: {os.path.abspath(target)}")
+        self.path_label.config(text=f"Folder: {os.path.abspath(target)}")
         for widget in self.list_frame.winfo_children():
             widget.destroy()
 
@@ -95,7 +100,7 @@ class FolderSizeApp:
         except PermissionError:
             tk.Label(
                 self.list_frame,
-                text="Without permisson to read this folder.",
+                text="Without permission to read this folder.",
                 fg="#ff6b6b",
                 bg="#1e1e1e",
             ).pack(anchor="w", pady=8)
@@ -127,11 +132,18 @@ class FolderSizeApp:
                 bg="#2b2b2b",
                 font=("Segoe UI", 9, "bold"),
                 anchor="w",
-                width=28,
+                width=34,
             )
             info.pack(side="left")
 
-            bar_bg = tk.Canvas(row, width=220, height=18, bg="#e6e6e6", highlightthickness=1, highlightbackground="#888888")
+            bar_bg = tk.Canvas(
+                row,
+                width=220,
+                height=18,
+                bg="#e6e6e6",
+                highlightthickness=1,
+                highlightbackground="#888888",
+            )
             bar_bg.pack(side="left", padx=10)
             fill_width = int(220 * ratio)
             if fill_width > 0:
@@ -150,7 +162,9 @@ class FolderSizeApp:
 
 
 if __name__ == "__main__":
-    start_path = sys.argv[1] if len(sys.argv) > 1 and os.path.isdir(sys.argv[1]) else os.getcwd()
+    start_path = (
+        sys.argv[1] if len(sys.argv) > 1 and os.path.isdir(sys.argv[1]) else os.getcwd()
+    )
     root = tk.Tk()
     app = FolderSizeApp(root, start_path)
     root.mainloop()
