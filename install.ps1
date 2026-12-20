@@ -7,17 +7,24 @@ if (-not (Test-Path $installDir)) {
     New-Item -ItemType Directory -Path $installDir | Out-Null
 }
 
-# Vai sempre buscar a versão mais recente do teu GitHub
+# Fetches the latest analyzer.py from GitHub
 Invoke-WebRequest -Uri "$repoRaw/analyzer.py" -OutFile "$installDir\analyzer.py" -UseBasicParsing
 
-# Cria o comando global "pastas"
-$cmdContent = "@echo off`npython `"$installDir\analyzer.py`" %*"
+# Creates the global "Folders" command
+$cmdContent = "@echo off`r`npython `"$installDir\analyzer.py`" %*"
 Set-Content -Path "$installDir\Folders.cmd" -Value $cmdContent -Encoding ASCII
 
-# Adiciona ao PATH do utilizador (só se ainda não lá estiver)
+# Adds install directory to the user PATH if not already present
 $userPath = [Environment]::GetEnvironmentVariable("Path", "User")
 if ($userPath -notlike "*$installDir*") {
-    [Environment]::SetEnvironmentVariable("Path", "$userPath;$installDir", "User")
+    if ([string]::IsNullOrWhiteSpace($userPath)) {
+        $newPath = $installDir
+    } elseif ($userPath.EndsWith(";")) {
+        $newPath = "$userPath$installDir"
+    } else {
+        $newPath = "$userPath;$installDir"
+    }
+    [Environment]::SetEnvironmentVariable("Path", $newPath, "User")
 }
 
 Write-Host "Done! Close and reopen PowerShell, then type: Folders" -ForegroundColor Green
