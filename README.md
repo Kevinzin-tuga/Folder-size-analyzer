@@ -32,4 +32,5 @@ python "%LOCALAPPDATA%\FolderSizeAnalyzer\analyzer.py" %*
 ```
 
 Then rename the file to **Folder-size-analyzer.bat** *(make sure file extensions are visible in Windows so it doesn't stay as `.bat.txt`)* — now you have a quick shortcut to open the Folder Size Analyzer, and you can even drag and drop any folder onto it! ;)
+
 ###### The tool may take some time to display the results, or it might even appear to crash; please wait a moment—it will be ready after a few minutes. This is because the tool analyzes all the files within the selected folder. Naturally, the larger the folder, the longer the process may take.
